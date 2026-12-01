@@ -1,0 +1,38 @@
+#!/bin/bash
+# Tableau de bord : état des services de supervision, des timers et des outils
+
+echo "--- SERVICES PERSONNELS ET ASSOCIÉS ---"
+for unit in samba-notify.service smbd fail2ban-notify.service fail2ban linux-notify.service rsyslog disk-watch.service health-check.service heartbeat.service; do
+    printf "%-28s : %-10s / %s\n" "$unit" "$(systemctl is-active $unit 2>/dev/null)" "$(systemctl is-enabled $unit 2>/dev/null)"
+done
+
+echo ""
+echo "--- TIMERS ---"
+for unit in health-check.timer heartbeat.timer; do
+    printf "%-28s : %-10s / %s\n" "$unit" "$(systemctl is-active $unit 2>/dev/null)" "$(systemctl is-enabled $unit 2>/dev/null)"
+done
+
+echo ""
+echo "--- SERVICES SUPPLÉMENTAIRES ---"
+for unit in cron zerotier-one wsdd2 ssh; do
+    printf "%-28s : %-10s / %s\n" "$unit" "$(systemctl is-active $unit 2>/dev/null)" "$(systemctl is-enabled $unit 2>/dev/null)"
+done
+
+echo ""
+echo "--- OUTILS ---"
+for tool in storcli ipmitool smartctl; do
+    case $tool in
+        storcli)  paths="/opt/MegaRAID/storcli/storcli64" ;;
+        ipmitool) paths="/usr/sbin/ipmitool /usr/bin/ipmitool" ;;
+        smartctl) paths="/usr/sbin/smartctl /usr/bin/smartctl" ;;
+    esac
+    found=""
+    for p in $paths; do
+        if [ -x "$p" ]; then found="$p"; break; fi
+    done
+    if [ -n "$found" ]; then
+        printf "%-28s : OK (%s)\n" "$tool" "$found"
+    else
+        printf "%-28s : NON TROUVÉ\n" "$tool"
+    fi
+done

@@ -1,0 +1,24 @@
+# Règles UFW actives (sortie de `ufw status verbose`)
+
+Status: active
+Logging: on (low)
+Default: deny (incoming), allow (outgoing), deny (routed)
+
+To                         Action      From
+--                         ------      ----
+22/tcp on eno2             ALLOW IN    192.168.1.0/24       # SSH, réseau local uniquement
+445                        ALLOW IN    192.168.1.0/24       # Samba
+137/udp                    ALLOW IN    192.168.1.0/24       # Samba (NetBIOS)
+138/udp                    ALLOW IN    192.168.1.0/24       # Samba (NetBIOS)
+139/tcp                    ALLOW IN    192.168.1.0/24       # Samba
+9993/udp                   ALLOW IN    Anywhere             # ZeroTier
+3702/tcp                   ALLOW IN    Anywhere             # WS-Discovery (wsdd2)
+3702/udp                   ALLOW IN    Anywhere             # WS-Discovery (wsdd2)
+5355/tcp                   ALLOW IN    Anywhere             # LLMNR (wsdd2)
+5355/udp                   ALLOW IN    Anywhere             # LLMNR (wsdd2)
+8000/tcp                   ALLOW IN    172.17.0.0/16        # API IA, réseau Docker
+8000/tcp                   ALLOW IN    172.16.0.0/12        # API IA, réseaux Docker
+32768/tcp                  ALLOW IN    172.16.0.0/12        # Conteneur, réseaux Docker
+3000/tcp                   ALLOW IN    Anywhere
+8090/tcp                   ALLOW IN    Anywhere
+8765/tcp                   ALLOW IN    Anywhere

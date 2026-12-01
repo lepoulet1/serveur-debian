@@ -1,0 +1,30 @@
+# Prisons Fail2ban personnalisées (extrait de la configuration active)
+# Bannissement via nftables (réglage Debian par défaut)
+
+[DEFAULT]
+banaction = nftables
+banaction_allports = nftables[type=allports]
+bantime  = 1h
+findtime = 10m
+maxretry = 5
+ignoreip = 192.168.1.16
+
+[sshd]
+enabled      = true
+backend      = systemd
+journalmatch = _SYSTEMD_UNIT=ssh.service + _COMM=sshd
+port         = ssh
+filter       = sshd
+maxretry     = 3
+findtime     = 5m
+bantime      = 24h
+
+[samba]
+enabled  = true
+port     = 139,445
+filter   = samba
+logpath  = /var/log/samba/log.smbd
+maxretry = 5
+findtime = 10m
+bantime  = 8h
+ignoreip = 127.0.0.1/8 ::1

@@ -1,0 +1,25 @@
+Capture du 2026-12-01
+
+$ systemctl list-timers --all --no-pager | grep -E 'health|heartbeat|NEXT'
+NEXT                            LEFT LAST                             PASSED UNIT                         ACTIVATES
+Tue 2026-12-01 11:59:28 CET    55min Tue 2026-12-01 10:59:28 CET 4min 6s ago health-check.timer           health-check.service
+Tue 2026-12-01 11:59:28 CET    55min Tue 2026-12-01 10:59:28 CET 4min 6s ago heartbeat.timer              heartbeat.service
+
+$ systemctl --failed --no-pager
+  UNIT LOAD ACTIVE SUB DESCRIPTION
+
+0 loaded units listed.
+
+$ cat /var/lib/heartbeat.flag
+2026-12-01
+
+$ ls -l /usr/local/bin/
+-rwxr-xr-x 1 root root  2068 13 sept. 17:19 disk_watch.sh
+-rwxr-xr-x 1 root root  1340 14 sept. 17:01 etat
+-rwxr-xr-x 1 root root  1883 13 sept. 15:25 fail2ban_notify.sh
+-rwxr-xr-x 1 root root  5845 22 sept. 18:56 health_check.sh
+-rwxr-xr-x 1 root root   970 13 sept. 17:26 heartbeat.sh
+-rwxr-xr-x 1 root root  2977 13 sept. 03:47 linux_notify.sh
+-rwxr-xr-x 1 root root   294 14 sept. 17:15 notify_failure.sh
+-rwxr-xr-x 1 root root  2338 22 sept. 22:53 samba_notify.sh
+-rwxr-xr-x 1 root root   474 22 sept. 20:48 send_telegram.sh

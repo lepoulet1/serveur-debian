@@ -1,0 +1,42 @@
+Capture du 2026-12-01 : les services démarrent à chaque boot et les timers s'exécutent chaque heure.
+
+$ journalctl -u linux-notify.service -n 6 --no-pager
+nov. 30 16:56:12 DEBIAN-LLM systemd[1]: Started linux-notify.service - Notifications Telegram-Linux.
+nov. 30 22:38:58 DEBIAN-LLM systemd[1]: Stopping linux-notify.service - Notifications Telegram-Linux...
+nov. 30 22:38:58 DEBIAN-LLM systemd[1]: linux-notify.service: Deactivated successfully.
+nov. 30 22:38:58 DEBIAN-LLM systemd[1]: Stopped linux-notify.service - Notifications Telegram-Linux.
+-- Boot --
+déc. 01 00:52:22 DEBIAN-LLM systemd[1]: Started linux-notify.service - Notifications Telegram-Linux.
+
+$ journalctl -u fail2ban-notify.service -n 2 --no-pager
+-- Boot --
+déc. 01 00:52:22 DEBIAN-LLM systemd[1]: Started fail2ban-notify.service - Notifications Telegram-fail2ban.
+
+$ journalctl -u samba-notify.service -n 2 --no-pager
+-- Boot --
+déc. 01 00:52:25 DEBIAN-LLM systemd[1]: Started samba-notify.service - Notifications Telegram-Samba.
+
+$ journalctl -u health-check.service -n 15 --no-pager
+déc. 01 06:58:58 DEBIAN-LLM systemd[1]: Starting health-check.service - Vérification santé serveur + telegram...
+déc. 01 06:58:59 DEBIAN-LLM systemd[1]: health-check.service: Deactivated successfully.
+déc. 01 06:58:59 DEBIAN-LLM systemd[1]: Finished health-check.service - Vérification santé serveur + telegram.
+déc. 01 07:59:08 DEBIAN-LLM systemd[1]: Starting health-check.service - Vérification santé serveur + telegram...
+déc. 01 07:59:09 DEBIAN-LLM systemd[1]: health-check.service: Deactivated successfully.
+déc. 01 07:59:09 DEBIAN-LLM systemd[1]: Finished health-check.service - Vérification santé serveur + telegram.
+déc. 01 08:59:23 DEBIAN-LLM systemd[1]: Starting health-check.service - Vérification santé serveur + telegram...
+déc. 01 08:59:24 DEBIAN-LLM systemd[1]: health-check.service: Deactivated successfully.
+déc. 01 08:59:24 DEBIAN-LLM systemd[1]: Finished health-check.service - Vérification santé serveur + telegram.
+déc. 01 09:59:27 DEBIAN-LLM systemd[1]: Starting health-check.service - Vérification santé serveur + telegram...
+déc. 01 09:59:28 DEBIAN-LLM systemd[1]: health-check.service: Deactivated successfully.
+déc. 01 09:59:28 DEBIAN-LLM systemd[1]: Finished health-check.service - Vérification santé serveur + telegram.
+déc. 01 10:59:28 DEBIAN-LLM systemd[1]: Starting health-check.service - Vérification santé serveur + telegram...
+déc. 01 10:59:29 DEBIAN-LLM systemd[1]: health-check.service: Deactivated successfully.
+déc. 01 10:59:29 DEBIAN-LLM systemd[1]: Finished health-check.service - Vérification santé serveur + telegram.
+
+$ journalctl -u heartbeat.service -n 6 --no-pager
+déc. 01 07:59:08 DEBIAN-LLM systemd[1]: Starting heartbeat.service - Heartbeat quotidien Telegram...
+déc. 01 07:59:08 DEBIAN-LLM systemd[1]: Finished heartbeat.service - Heartbeat quotidien Telegram.
+déc. 01 08:59:23 DEBIAN-LLM systemd[1]: Starting heartbeat.service - Heartbeat quotidien Telegram...
+déc. 01 08:59:24 DEBIAN-LLM systemd[1]: Finished heartbeat.service - Heartbeat quotidien Telegram.
+déc. 01 09:59:27 DEBIAN-LLM systemd[1]: Starting heartbeat.service - Heartbeat quotidien Telegram...
+déc. 01 09:59:27 DEBIAN-LLM systemd[1]: Finished heartbeat.service - Heartbeat quotidien Telegram.

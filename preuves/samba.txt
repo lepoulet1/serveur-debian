@@ -1,0 +1,25 @@
+Capture du 2026-12-01
+
+$ testparm -s   (extrait)
+Server role: ROLE_STANDALONE
+
+[global]
+	security = USER
+	server min protocol = SMB2
+	hosts allow = 127.0.0.1 192.168.1.0/24
+	hosts deny = 0.0.0.0/0
+
+[partage]
+	comment = Partage de fichiers Samba
+	path = /srv/samba/partage
+	read only = No
+	valid users = sambauser
+	write list = sambauser
+
+$ sudo pdbedit -L
+sambauser:1001:
+
+$ systemctl status wsdd2 --no-pager -n 0
+● wsdd2.service - WSD/LLMNR Discovery/Name Service Daemon
+     Loaded: loaded (/etc/systemd/system/wsdd2.service; enabled; preset: enabled)
+     Active: active (running) since Tue 2026-12-01 00:52:25 CET; 10h ago

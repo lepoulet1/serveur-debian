@@ -1,0 +1,29 @@
+user@DEBIAN-LLM:~$ etat
+--- SERVICES PERSONNELS ET ASSOCIÉS ---
+samba-notify.service         : active     / enabled
+smbd                         : active     / enabled
+fail2ban-notify.service      : active     / enabled
+fail2ban                     : active     / enabled
+linux-notify.service         : active     / enabled
+rsyslog                      : active     / enabled
+disk-watch.service           : active     / enabled
+health-check.service         : inactive   / static
+heartbeat.service            : inactive   / static
+
+--- TIMERS ---
+health-check.timer           : active     / enabled
+heartbeat.timer              : active     / enabled
+
+--- SERVICES SUPPLÉMENTAIRES ---
+cron                         : active     / enabled
+zerotier-one                 : active     / enabled
+wsdd2                        : active     / enabled
+ssh                          : active     / enabled
+
+--- OUTILS ---
+storcli                      : OK (/opt/MegaRAID/storcli/storcli64)
+ipmitool                     : OK (/usr/bin/ipmitool)
+smartctl                     : OK (/usr/sbin/smartctl)
+
+# Note : health-check.service et heartbeat.service sont "inactive / static",
+# ce qui est normal pour des services oneshot déclenchés par un timer.

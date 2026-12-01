@@ -1,0 +1,52 @@
+Capture du 2026-12-01 (numéros de série retirés)
+
+$ storcli64 /c0 show
+Product Name = ServeRAID M5210
+FW Package Build = 24.12.0-0039
+FW Version = 4.620.00-8080
+Driver Name = megaraid_sas
+Device Interface = SAS-12G
+Drive Groups = 2
+
+TOPOLOGY :
+========
+---------------------------------------------------------------------------
+DG Arr Row EID:Slot DID Type  State BT     Size PDC  PI SED DS3  FSpace TR
+---------------------------------------------------------------------------
+ 0 -   -   -        -   RAID0 Optl  N  1.089 TB dflt N  N   dflt N      N
+ 0 0   -   -        -   RAID0 Optl  N  1.089 TB dflt N  N   dflt N      N
+ 0 0   0   252:0    19  DRIVE Onln  N  1.089 TB dflt N  N   dflt -      N
+ 1 -   -   -        -   RAID1 Optl  N  1.089 TB dsbl N  N   dflt N      N
+ 1 0   -   -        -   RAID1 Optl  N  1.089 TB dsbl N  N   dflt N      N
+ 1 0   0   252:1    20  DRIVE Onln  N  1.089 TB dsbl N  N   dflt -      N
+ 1 0   1   252:2    21  DRIVE Onln  N  1.089 TB dsbl N  N   dflt -      N
+---------------------------------------------------------------------------
+
+VD LIST :
+=======
+-------------------------------------------------------------
+DG/VD TYPE  State Access Consist Cache Cac sCC     Size Name
+-------------------------------------------------------------
+0/0   RAID0 Optl  RW     Yes     NRWBD -   ON  1.089 TB VD
+1/1   RAID1 Optl  RW     Yes     RWBD  -   ON  1.089 TB
+-------------------------------------------------------------
+
+PD LIST :
+=======
+----------------------------------------------------------------------------
+EID:Slt DID State DG     Size Intf Med SED PI SeSz Model            Sp Type
+----------------------------------------------------------------------------
+252:0    19 Onln   0 1.089 TB SAS  HDD N   N  512B X425_HCBEP1T2A10 U  -
+252:1    20 Onln   1 1.089 TB SAS  HDD N   N  512B X425_HCBEP1T2A10 U  -
+252:2    21 Onln   1 1.089 TB SAS  HDD N   N  512B X425_HCBEP1T2A10 U  -
+----------------------------------------------------------------------------
+
+Cachevault_Info :
+===============
+------------------------------------
+Model  State   Temp Mode MfgDate
+------------------------------------
+CVPM02 Optimal 18C  -    2015/10/31
+------------------------------------
+
+Légende : Optl = Optimal, Onln = Online, RWBD = Read ahead + Write Back + Direct IO

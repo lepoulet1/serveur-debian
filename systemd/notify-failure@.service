@@ -1,0 +1,6 @@
+[Unit]
+Description=Notification Telegram d'échec pour %i
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/bin/notify_failure.sh %i

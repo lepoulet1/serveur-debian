@@ -1,0 +1,10 @@
+[Unit]
+Description=Lance le heartbeat toutes les heures
+
+[Timer]
+OnBootSec=5min
+OnUnitActiveSec=1h
+Unit=heartbeat.service
+
+[Install]
+WantedBy=timers.target

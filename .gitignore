@@ -1,0 +1,5 @@
+# Ne jamais publier de secrets
+*.env
+*.secret
+send_telegram.local.sh
+rapport_*.txt

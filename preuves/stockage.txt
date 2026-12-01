@@ -1,0 +1,30 @@
+Capture du 2026-12-01
+
+$ lsblk -o NAME,SIZE,TYPE,FSTYPE,MOUNTPOINT,MODEL
+NAME    SIZE TYPE FSTYPE MOUNTPOINT MODEL
+sda     1,1T disk                   ServeRAID M5210
+├─sda1   16M part
+├─sda2  100M part vfat
+├─sda3  1,1T part ntfs   /mnt/raid1
+└─sda4  508M part ntfs
+sdb     1,1T disk                   ServeRAID M5210
+├─sdb1  976M part vfat   /boot/efi
+├─sdb2  1,1T part ext4   /
+└─sdb3 15,2G part swap   [SWAP]
+
+$ df -hT -x tmpfs -x devtmpfs -x overlay
+Sys. de fichiers Type     Taille Utilisé Dispo Uti% Monté sur
+/dev/sdb2        ext4       1,1T    230G  799G  23% /
+/dev/sda3        fuseblk    1,1T    260G  857G  24% /mnt/raid1
+/dev/sdb1        vfat       975M    9,1M  966M   1% /boot/efi
+
+$ free -h
+               total       utilisé      libre     partagé tamp/cache   disponible
+Mem:            62Gi       9,0Gi        30Gi       155Mi        23Gi        53Gi
+Échange:        15Gi          0B        15Gi
+
+$ ipmitool sdr type Temperature   (extrait)
+Ambient Temp     | 32h | ok  | 55.1 | 17 degrees C
+CPU 1 Temp       | 2Eh | ok  |  3.1 | 32 degrees C
+CPU 2 Temp       | 2Fh | ok  |  3.2 | 29 degrees C
+PCH Temp         | 31h | ok  | 45.1 | 41 degrees C

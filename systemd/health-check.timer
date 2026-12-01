@@ -1,0 +1,10 @@
+[Unit]
+Description=Lance health-check toutes les heures
+
+[Timer]
+OnBootSec=5min
+OnUnitActiveSec=1h
+Unit=health-check.service
+
+[Install]
+WantedBy=timers.target

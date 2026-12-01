@@ -1,0 +1,32 @@
+Capture du 2026-12-01
+
+$ sudo ufw status verbose
+Status: active
+Logging: on (low)
+Default: deny (incoming), allow (outgoing), deny (routed)
+New profiles: skip
+
+To                         Action      From
+--                         ------      ----
+3702/tcp                   ALLOW IN    Anywhere
+3702/udp                   ALLOW IN    Anywhere
+5355/udp                   ALLOW IN    Anywhere
+5355/tcp                   ALLOW IN    Anywhere
+9993/udp                   ALLOW IN    Anywhere
+22/tcp on eno2             ALLOW IN    192.168.1.0/24
+3000/tcp                   ALLOW IN    Anywhere
+8000/tcp                   ALLOW IN    172.17.0.0/16
+8090/tcp                   ALLOW IN    Anywhere
+445                        ALLOW IN    192.168.1.0/24
+137/udp                    ALLOW IN    192.168.1.0/24
+138/udp                    ALLOW IN    192.168.1.0/24
+139/tcp                    ALLOW IN    192.168.1.0/24
+8000/tcp                   ALLOW IN    172.16.0.0/12
+32768/tcp                  ALLOW IN    172.16.0.0/12
+8765/tcp                   ALLOW IN    Anywhere
+
+$ sudo sshd -T | grep -Ei '^(port|permitrootlogin|pubkeyauthentication|maxauthtries)'
+port 22
+maxauthtries 6
+permitrootlogin no
+pubkeyauthentication yes
