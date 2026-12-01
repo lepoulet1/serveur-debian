@@ -71,7 +71,7 @@ Le script [`health_check.sh`](../scripts/health_check.sh) vérifie dans l'ordre 
 
 Il n'envoie un message que si un contrôle échoue.
 
-### `heartbeat.sh`, le bonjour quotidien
+### `heartbeat.sh`, 
 
 Le timer le lance toutes les heures, mais le script [`heartbeat.sh`](../scripts/heartbeat.sh) n'envoie « Serveur opérationnel » qu'une fois, à 8 h, avec le tableau des disques. Si le message n'arrive pas le matin, c'est que le serveur, le réseau ou la chaîne de notification a un problème : le silence devient lui-même une alerte.
 
