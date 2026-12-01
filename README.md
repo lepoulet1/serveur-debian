@@ -1,7 +1,6 @@
 # Serveur Debian : mise en place et supervision Telegram
 
-J'ai reconverti deux serveurs rack Lenovo System x3650 M5 en serveur Debian 13, le premier en NAS, le deuxième en serveur qui host une LLM, sur les deux j'ai une supervision maison en Bash qui lit les journaux du système en continu et m'envoie chaque événement important sur Telegram. Je sais que ce serveur tourne en raid 0 système, mais le sytème est sauvegardé par image à plusieurs endroits, il faut que je prenne le temps de mettre en raid 1. Je me suis aidé d'IA pour rendre un repo propre.
-
+J'ai reconverti deux serveurs rack Lenovo System x3650 M5 en serveur Debian 13, le premier en NAS, le deuxième en serveur qui host une LLM, sur les deux j'ai une supervision maison en Bash qui lit les journaux du système en continu et m'envoie chaque événement important sur Telegram. Je sais que ce serveur tourne en raid 0 système, mais le sytème est sauvegardé par image à plusieurs endroits, il faut que je prenne le temps de mettre en raid 1. 
 Le dépôt est organisé en deux parties :
 
 | Partie | Contenu | Document |
