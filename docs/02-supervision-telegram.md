@@ -100,33 +100,4 @@ Fichiers : [`systemd/`](../systemd/). Preuve que tout tourne : [`preuves/systemd
 
 La commande [`etat`](../scripts/etat) affiche d'un coup l'état de tous les services, des timers et des outils. Exemple réel : [`preuves/etat.txt`](../preuves/etat.txt).
 
-## 7. Installation
 
-```bash
-# Scripts
-sudo cp scripts/*.sh scripts/etat /usr/local/bin/
-sudo chmod 755 /usr/local/bin/*.sh /usr/local/bin/etat
-sudo chmod 700 /usr/local/bin/send_telegram.sh   # le token ne doit être lisible que par root
-sudo nano /usr/local/bin/send_telegram.sh        # renseigner TOKEN et CHAT_ID
-
-# Unités systemd
-sudo cp systemd/* /etc/systemd/system/
-sudo systemctl daemon-reload
-sudo systemctl enable --now linux-notify samba-notify fail2ban-notify disk-watch
-sudo systemctl enable --now health-check.timer heartbeat.timer
-# notify-failure@.service n'a pas besoin d'être activé : systemd le lance seul via OnFailure=
-
-# Vérification
-etat
-sudo /usr/local/bin/send_telegram.sh "Test"
-```
-
-Prérequis : `rsyslog`, `fail2ban`, `samba`, `ipmitool`, `smartmontools`, `lm-sensors`, `curl`, et StorCLI dans `/opt/MegaRAID/storcli/`.
-
-## 8. Pistes d'amélioration
-
-- Remplacer les intervalles de timer par des horaires fixes (`OnCalendar=`), pour que le heartbeat tombe toujours à 8 h.
-- Ne signaler les mises à jour disponibles qu'une fois par jour, au lieu de chaque heure.
-- Détecter aussi une panne de disque dans `disk_watch.sh` (« Drive Fault »), et pas seulement une insertion.
-- Ajouter la température du GPU (`nvidia-smi`) au contrôle de santé.
-- Encoder les messages avec `curl --data-urlencode` et journaliser les échecs d'envoi.
