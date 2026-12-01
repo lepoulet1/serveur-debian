@@ -1,6 +1,6 @@
 # Serveur Debian : mise en place et supervision Telegram
 
-J'ai reconverti un serveur rack **Lenovo System x3650 M5** en serveur **Debian 13 (trixie)**, puis j'ai écrit une **supervision maison en Bash** qui lit les journaux du système en continu et m'envoie chaque événement important sur **Telegram**.
+J'ai reconverti deux serveurs rack Lenovo System x3650 M5 en serveur Debian 13 (trixie), le premier en NAS, le deuxième en serveur qui host une LLM, sur les deux j'ai une supervision maison en Bash qui lit les journaux du système en continu et m'envoie chaque événement important sur Telegram.
 
 Le dépôt est organisé en deux parties :
 
@@ -101,6 +101,3 @@ flowchart LR
 
 Debian 13 · Bash · systemd (services et timers) · rsyslog · UFW / nftables · Fail2ban · OpenSSH · Samba · ZeroTier · StorCLI · ipmitool · smartmontools · lm-sensors · API Bot Telegram · curl
 
-## Anonymisation
-
-Ce dépôt est public. J'en ai retiré le token et le chat ID Telegram, les numéros de série, les identifiants de machine, les adresses IPv6 publiques et les identifiants ZeroTier. Les adresses du réseau local (192.168.1.0/24) sont conservées : elles ne sont pas joignables depuis internet.
